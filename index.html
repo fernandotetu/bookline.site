@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Política de Privacidade - Bookline</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 1rem;
+            line-height: 1.6;
+            background-color: #f9f9f9;
+            color: #333;
+        }
+        h1, h2, h3 {
+            color: #2c3e50;
+        }
+        pre {
+            background-color: #eee;
+            padding: 1rem;
+            overflow-x: auto;
+        }
+        a {
+            color: #3498db;
+        }
+    </style>
+</head>
+<body>
+    <div id="content">Carregando Política de Privacidade...</div>
+
+    <!-- Biblioteca Marked.js -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script>
+        // Função para carregar o arquivo Markdown
+        async function loadMarkdown() {
+            try {
+                const response = await fetch('bookline_privaci_police.md');
+                const markdownText = await response.text();
+                // Converte Markdown para HTML e insere na página
+                document.getElementById('content').innerHTML = marked.parse(markdownText);
+            } catch (error) {
+                document.getElementById('content').innerHTML = 'Erro ao carregar a Política de Privacidade.';
+                console.error(error);
+            }
+        }
+
+        loadMarkdown();
+    </script>
+</body>
+</html>
